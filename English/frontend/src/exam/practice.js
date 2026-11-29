@@ -108,10 +108,16 @@
         <div class="exam-section-score"><b>10</b>points</div>
       </header>
       <div class="exam-directions">Read the following text carefully and choose the best answer for each question.</div>
-      <article class="passage">${t.paragraphs.map((p, i) => `<div class="para"><span class="para-no">P${i + 1}</span><div><p class="para-en">${esc(p.en)}</p></div></div>`).join("")}</article>
-      <div class="question-block">
-        <div class="question-block-head"><b>${qs[0].n}–${qs[qs.length - 1].n}</b><span>每题 2 分 · 只记录选择，不显示对错</span></div>
-        ${qs.map((q) => choiceHtml(q, t.id)).join("")}
+      <div class="section-split">
+        <div class="split-read">
+          <article class="passage">${t.paragraphs.map((p, i) => `<div class="para"><span class="para-no">P${i + 1}</span><div><p class="para-en">${esc(p.en)}</p></div></div>`).join("")}</article>
+        </div>
+        <div class="split-answer">
+          <div class="question-block">
+            <div class="question-block-head"><b>${qs[0].n}–${qs[qs.length - 1].n}</b><span>每题 2 分 · 只记录选择，不显示对错</span></div>
+            ${qs.map((q) => choiceHtml(q, t.id)).join("")}
+          </div>
+        </div>
       </div>
     </section>`;
   }
@@ -124,10 +130,14 @@
         <div class="exam-section-score"><b>10</b>points</div>
       </header>
       <div class="exam-directions">${esc(cloze.directions || "Read the following text. Choose the best word for each numbered blank.")}</div>
-      ${clozePassage()}
-      <div class="question-block">
-        <div class="question-block-head"><b>1–20</b><span>每题 0.5 分 · 点击选项，不显示对错</span></div>
-        <div class="cloze-grid">${cloze.questions.map((q) => choiceHtml(q, "cloze")).join("")}</div>
+      <div class="section-split">
+        <div class="split-read">${clozePassage()}</div>
+        <div class="split-answer">
+          <div class="question-block">
+            <div class="question-block-head"><b>1–20</b><span>每题 0.5 分 · 点击选项，不显示对错</span></div>
+            <div class="cloze-grid">${cloze.questions.map((q) => choiceHtml(q, "cloze")).join("")}</div>
+          </div>
+        </div>
       </div>
     </section>`;
   }
@@ -152,20 +162,23 @@
       ? Object.keys(partb.paragraphs || {}).sort()
       : optionsLetters();
     let body = "";
+    let pool = "";
     if (partb.type === "ordering") {
       body = `<div class="passage">${Object.entries(partb.paragraphs || {}).map(([letter, p]) => `<div class="para"><span class="para-no">${letter}</span><div><p class="para-en">${esc(p.en)}</p></div></div>`).join("")}</div>`;
     } else if (partb.type === "matching") {
-      body = `<div class="passage">${(partb.blocks || []).map((b) => `<div class="para"><span class="para-no">${esc((b.label || "").split("·")[0].trim())}</span><div><p class="para-en"><b class="pool-letter">${esc(b.label || "")}</b> ${esc(b.en || "")}</p></div></div>`).join("")}</div>
-        <div class="option-pool">${Object.entries(partb.options || {}).map(([l, o]) => `<div class="pool-item"><span class="pool-letter">${l}</span><p class="pool-en">${esc(o.en)}</p></div>`).join("")}</div>`;
+      body = `<div class="passage">${(partb.blocks || []).map((b) => `<div class="para"><span class="para-no">${esc((b.label || "").split("·")[0].trim())}</span><div><p class="para-en"><b class="pool-letter">${esc(b.label || "")}</b> ${esc(b.en || "")}</p></div></div>`).join("")}</div>`;
+      pool = `<div class="option-pool">${Object.entries(partb.options || {}).map(([l, o]) => `<div class="pool-item"><span class="pool-letter">${l}</span><p class="pool-en">${esc(o.en)}</p></div>`).join("")}</div>`;
     } else {
-      body = `<div class="passage">${(partb.blocks || []).map((b, i) => `<div class="para"><span class="para-no">${pad(i + 1)}</span><div><p class="para-en">${withBlanks(b.en, "partb")}</p></div></div>`).join("")}</div>
-        <div class="option-pool">${Object.entries(partb.options || {}).map(([l, o]) => `<div class="pool-item"><span class="pool-letter">${l}</span><p class="pool-en">${esc(o.en)}</p></div>`).join("")}</div>`;
+      body = `<div class="passage">${(partb.blocks || []).map((b, i) => `<div class="para"><span class="para-no">${pad(i + 1)}</span><div><p class="para-en">${withBlanks(b.en, "partb")}</p></div></div>`).join("")}</div>`;
+      pool = `<div class="option-pool">${Object.entries(partb.options || {}).map(([l, o]) => `<div class="pool-item"><span class="pool-letter">${l}</span><p class="pool-en">${esc(o.en)}</p></div>`).join("")}</div>`;
     }
     return `<section class="exam-section" id="partb" data-section="partb">
       <header class="exam-section-head"><span class="exam-section-index">${sections.find((s) => s.id === "partb")?.no || ""}</span><div><h2>新题型</h2><p>Section II · Part B · 41–45 题</p></div><div class="exam-section-score"><b>10</b>points</div></header>
       <div class="exam-directions">${esc(partb.directions || "")}</div>
-      ${body}
-      ${partbSelects(letters)}
+      <div class="section-split">
+        <div class="split-read">${body}</div>
+        <div class="split-answer">${pool}${partbSelects(letters)}</div>
+      </div>
     </section>`;
   }
 
@@ -174,12 +187,18 @@
     return `<section class="exam-section" id="partc" data-section="partc">
       <header class="exam-section-head"><span class="exam-section-index">${sections.find((s) => s.id === "partc")?.no || ""}</span><div><h2>翻译</h2><p>Section II · Part C · 46–50 题</p></div><div class="exam-section-score"><b>10</b>points</div></header>
       <div class="exam-directions">${esc(partc.directions || "")}</div>
-      <div class="passage">${partc.paragraphs.map((p, i) => `<div class="para"><span class="para-no">P${i + 1}</span><div><p class="para-en">${esc(p.en).replace(/\[\[(\d+)\]\]([\s\S]*?)\[\[\/\1\]\]/g, (_, n, txt) => `<span class="segment-mark">${txt}</span><sup class="q-no">${n}</sup>`)}</p></div></div>`).join("")}</div>
-      <div class="segment-inputs">${segs.map(([n, s]) => {
-        const id = `partc-${n}`;
-        const value = state.texts[id] || "";
-        return `<div class="segment-input" id="text-${id}"><div class="segment-input-head"><b>${n}</b><span>把画线部分译成中文</span></div><p class="segment-en">${esc(s.en)}</p><textarea class="text-answer" data-text="${id}" placeholder="写出你的译文…">${esc(value)}</textarea></div>`;
-      }).join("")}</div>
+      <div class="section-split">
+        <div class="split-read">
+          <div class="passage">${partc.paragraphs.map((p, i) => `<div class="para"><span class="para-no">P${i + 1}</span><div><p class="para-en">${esc(p.en).replace(/\[\[(\d+)\]\]([\s\S]*?)\[\[\/\1\]\]/g, (_, n, txt) => `<span class="segment-mark">${txt}</span><sup class="q-no">${n}</sup>`)}</p></div></div>`).join("")}</div>
+        </div>
+        <div class="split-answer">
+          <div class="segment-inputs">${segs.map(([n, s]) => {
+            const id = `partc-${n}`;
+            const value = state.texts[id] || "";
+            return `<div class="segment-input" id="text-${id}"><div class="segment-input-head"><b>${n}</b><span>把画线部分译成中文</span></div><p class="segment-en">${esc(s.en)}</p><textarea class="text-answer" data-text="${id}" placeholder="写出你的译文…">${esc(value)}</textarea></div>`;
+          }).join("")}</div>
+        </div>
+      </div>
     </section>`;
   }
 
