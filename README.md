@@ -1,12 +1,12 @@
 # Study · 考研学习台
 
-> **2026-11 更新**：原 408 大题工位已下线。`5001` 现在是“考研学习台”，一个入口切换政治、英语、数学三个模块；
+> **2026-11 更新**：原 408 大题工位已下线；`5001` 现在是“考研学习台”，一个入口切换政治、英语、数学、408 数据结构四个模块；
 > `40810` 仍保留政治一页纸的直达阅读器。
-> 下文凡涉及 408 的章节均为历史存档，不再对应当前 Compose 服务。
+> 下文凡涉及历史 408 大题工位的章节均为存档，不再对应当前 Compose 服务；408 数据结构速记是学习台里的新标签页。
 
 这个仓库里现在有两个可以直接运行的 Docker 静态站点：
 
-- **考研学习台（5001）**：政治一页纸、英语（一）真题档案、数一易忘易错速记，顶部标签切换；
+- **考研学习台（5001）**：政治一页纸、英语（一）真题档案、数一易忘易错速记、408 数据结构速记，顶部标签切换；
 - **政治阅读器（40810）**：同一份政治一页纸的直达入口，按页翻阅；
 - 两个站点各自构建镜像、各自运行容器、各自监听端口，但用**同一份 Compose 文件**管理。
 
@@ -24,11 +24,12 @@
 
 | 内容 | 位置 | 说明 |
 | --- | --- | --- |
-| 学习台首页 | [English/frontend/index.html](English/frontend/index.html) | 政治 / 英语 / 数学三个模块，顶部标签切换 |
+| 学习台首页 | [English/frontend/index.html](English/frontend/index.html) | 政治 / 英语 / 数学 / 408 四个模块，顶部标签切换 |
 | 数学速记 | [English/frontend/src/exam/math-notes.template.html](English/frontend/src/exam/math-notes.template.html) | 数一判定、公式、结论与考场避坑，KaTeX 渲染 |
+| 408 速记 | [English/frontend/src/exam/cs-notes.template.html](English/frontend/src/exam/cs-notes.template.html) | 栈与表达式求值、数组存储、特殊矩阵压缩、稀疏矩阵，KaTeX 渲染 |
 | 政治阅读器 | [politics-site/site/index.html](politics-site/site/index.html) | 单页翻阅、目录跳转、键盘与滑动翻页 |
 | 政治页图 | [politics-site/site/pages/](politics-site/site/pages/) | 由 39 页 PDF 渲染的 WebP 页面 |
-| 学习台镜像 | [English/Dockerfile](English/Dockerfile) | Nginx + 英语 / 政治 / 数学静态产物 |
+| 学习台镜像 | [English/Dockerfile](English/Dockerfile) | Nginx + 英语 / 政治 / 数学 / 408 静态产物 |
 | 政治镜像 | [politics-site/Dockerfile](politics-site/Dockerfile) | 政治阅读器直达站 |
 | 两站编排 | [compose.yaml](compose.yaml) | politics + english 两个 service |
 | 本地开发挂载 | [compose.dev.yaml](compose.dev.yaml) | 改文件不用重新 build |
@@ -57,7 +58,7 @@ docker compose ps
 访问：
 
 ```text
-http://127.0.0.1:5001/    # 考研学习台（政治 / 英语 / 数学）
+http://127.0.0.1:5001/    # 考研学习台（政治 / 英语 / 数学 / 408）
 http://127.0.0.1:40810/   # 政治一页纸直达
 ```
 

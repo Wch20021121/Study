@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#13211d">
   <link rel="icon" href="assets/exam/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="2027 考研学习台：政治一页纸、英语（一）真题档案与数一易忘易错速记，一个入口切换三个模块。">
-  <title>考研学习台 · 政治 / 英语 / 数学</title>
+  <meta name="description" content="2027 考研学习台：政治一页纸、英语（一）真题档案、数一易忘易错速记与 408 数据结构速记，一个入口切换四个模块。">
+  <title>考研学习台 · 政治 / 英语 / 数学 / 408</title>
   <link rel="stylesheet" href="assets/katex/katex.min.css">
   <link rel="stylesheet" href="assets/exam/exam.css?v={{ASSET_VERSION}}">
   <link rel="stylesheet" href="assets/exam/hub.css?v={{HUB_VERSION}}">
@@ -22,7 +22,7 @@
       <span class="hub-seal" aria-hidden="true">研</span>
       <span class="hub-brand-copy">
         <b>考研学习台</b>
-        <small>2027 · 政治 / 英语 / 数学</small>
+        <small>2027 · 政治 / 英语 / 数学 / 408</small>
       </span>
     </a>
 
@@ -45,11 +45,17 @@
         <span class="hub-tab-label">数学</span>
         <small>数一速记</small>
       </button>
+      <button class="hub-tab hub-tab--cs" id="tab-cs" type="button" role="tab"
+              aria-selected="false" aria-controls="panel-cs" tabindex="-1" data-module="cs">
+        <span class="hub-tab-dot" aria-hidden="true"></span>
+        <span class="hub-tab-label">408</span>
+        <small>数据结构</small>
+      </button>
     </nav>
 
     <div class="hub-bar-meta">
       <span class="hub-meta-dot" aria-hidden="true"></span>
-      <span>三科 · 一个入口</span>
+      <span>四科 · 一个入口</span>
     </div>
   </header>
 
@@ -231,14 +237,20 @@
              role="tabpanel" aria-labelledby="tab-math" hidden>
       {{MATH_NOTES}}
     </section>
+
+    <section class="hub-panel hub-panel--cs" id="panel-cs" data-panel="cs"
+             role="tabpanel" aria-labelledby="tab-cs" hidden>
+      {{CS408_NOTES}}
+    </section>
   </main>
 
   <footer class="portal-footer hub-footer">
-    <div><b>考研学习台</b><span>政治一页纸 · 英语真题 · 数一速记</span></div>
+    <div><b>考研学习台</b><span>政治一页纸 · 英语真题 · 数一速记 · 408 数据结构</span></div>
     <div>
       <a href="#politics">政治</a>
       <a href="#english">英语</a>
       <a href="#math">数学</a>
+      <a href="#cs">408</a>
       <a href="politics/index.html">一页纸阅读</a>
     </div>
   </footer>

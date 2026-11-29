@@ -1,12 +1,13 @@
 (() => {
   "use strict";
 
-  const MODULES = ["politics", "english", "math"];
+  const MODULES = ["politics", "english", "math", "cs"];
   const DEFAULT_MODULE = "english";
   const MODULE_TITLES = {
     politics: "政治一页纸 · 考研学习台",
     english: "英语（一）真题档案 · 考研学习台",
     math: "数一易忘易错速记 · 考研学习台",
+    cs: "408 数据结构速记 · 考研学习台",
   };
 
   const tabs = Array.from(document.querySelectorAll(".hub-tab"));
@@ -21,11 +22,11 @@
     window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
-  let mathRendered = false;
+  const renderedPanels = new Set();
 
-  function renderMath() {
-    const panel = document.getElementById("panel-math");
-    if (mathRendered || !panel || typeof window.renderMathInElement !== "function") return;
+  function renderPanelMath(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel || renderedPanels.has(panelId) || typeof window.renderMathInElement !== "function") return;
 
     window.renderMathInElement(panel, {
       delimiters: [
@@ -37,7 +38,7 @@
       throwOnError: false,
       strict: false,
     });
-    mathRendered = true;
+    renderedPanels.add(panelId);
   }
 
   function activate(name, options = {}) {
@@ -56,7 +57,8 @@
     document.body.dataset.module = module;
     document.title = MODULE_TITLES[module] || MODULE_TITLES[DEFAULT_MODULE];
 
-    if (module === "math") renderMath();
+    if (module === "math") renderPanelMath("panel-math");
+    if (module === "cs") renderPanelMath("panel-cs");
     if (options.focus) tabFor(module).focus();
   }
 

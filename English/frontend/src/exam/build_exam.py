@@ -779,12 +779,14 @@ def main() -> None:
         for y in years
     ]
     math_notes = (SRC / "math-notes.template.html").read_text(encoding="utf-8")
+    cs_notes = (SRC / "cs-notes.template.html").read_text(encoding="utf-8")
     portal = (SRC / "portal.template.html").read_text(encoding="utf-8")
     portal = (portal
               .replace("{{COUNT}}", str(len(years)))
               .replace("{{ASSET_VERSION}}", asset_version())
               .replace("{{HUB_VERSION}}", hub_version())
               .replace("{{MATH_NOTES}}", math_notes)
+              .replace("{{CS408_NOTES}}", cs_notes)
               .replace("{{YEARS_DATA}}", json_for_script(portal_data)))
     (ROOT / "index.html").write_text(portal, encoding="utf-8")
     print("portal", len(portal) // 1024, "KB", "years", len(years))
